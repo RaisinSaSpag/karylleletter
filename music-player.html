@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Player</title>
+  
+  <!-- Redirect if accessed directly -->
+  <script>
+    if (window.top === window.self) {
+      window.location.href = 'index.html';
+    }
+  </script>
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Arial', sans-serif;
+    }
+    .music-player {
+      position: relative;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(12px) saturate(140%);
+      -webkit-backdrop-filter: blur(12px) saturate(140%);
+      border-radius: 50%;
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 30px rgba(60, 6, 20, 0.35);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .music-player:hover {
+      transform: scale(1.1);
+      background: rgba(255, 255, 255, 0.25);
+    }
+    .music-toggle {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.5rem;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: #FFF7EF;
+      transition: transform 0.3s ease;
+    }
+    .music-toggle:hover {
+      transform: scale(1.05);
+    }
+    .music-icon {
+      transition: transform 0.3s ease;
+    }
+    .music-toggle.muted .music-icon {
+      transform: scale(0.8);
+      opacity: 0.5;
+    }
+    .music-toggle.playing .music-icon {
+      animation: musicPulse 1.5s ease-in-out infinite;
+    }
+    @keyframes musicPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+    .loading {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-top: 2px solid #FFF7EF;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      display: none;
+    }
+    .loading.active {
+      display: block;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="music-player" id="musicPlayer">
+    <div class="loading" id="loadingIndicator"></div>
+    <button class="music-toggle" id="musicToggle" aria-label="Toggle music">
+      <span class="music-icon">🔊</span>
+    </button>
+    <audio id="bgMusic" loop preload="auto" crossorigin="anonymous">
+      <source src="music/music.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <script>
+    (function() {
+      const audio = document.getElementById('bgMusic');
+      const toggleBtn = document.getElementById('musicToggle');
+      const loadingIndicator = document.getElementById('loadingIndicator');
+      
+      if (!audio || !toggleBtn) return;
+      
+      const musicIcon = toggleBtn.querySelector('.music-icon');
+      let isPlaying = false;
+      let isReady = false;
+
+      audio.addEventListener('canplaythrough', function() {
+        isReady = true;
+        loadingIndicator.classList.remove('active');
+        console.log('Audio loaded and ready');
+      });
+
+      audio.addEventListener('error', function(e) {
+        console.error('Audio error:', e);
+        loadingIndicator.classList.remove('active');
+        musicIcon.textContent = '⚠️';
+      });
+
+      function toggleMusic() {
+        if (!isReady) {
+          console.log('Audio not ready yet');
+          return;
+        }
+
+        if (isPlaying) {
+          audio.pause();
+          isPlaying = false;
+          toggleBtn.classList.remove('playing');
+          toggleBtn.classList.add('muted');
+          if (musicIcon) musicIcon.textContent = '🔇';
+          localStorage.setItem('musicPlaying', 'false');
+          localStorage.setItem('musicTime', audio.currentTime);
+        } else {
+          audio.play().then(() => {
+            isPlaying = true;
+            toggleBtn.classList.add('playing');
+            toggleBtn.classList.remove('muted');
+            if (musicIcon) musicIcon.textContent = '🔊';
+            localStorage.setItem('musicPlaying', 'true');
+          }).catch(e => {
+            console.log('Playback error:', e);
+            musicIcon.textContent = '🔇';
+          });
+        }
+      }
+
+      toggleBtn.addEventListener('click', toggleMusic);
+
+      // ============================================================
+      // FIX: Listen for messages from parent page
+      // ============================================================
+      window.addEventListener('message', function(event) {
+        if (event.data === 'playMusic') {
+          console.log('Received play message from parent');
+          if (!isPlaying && isReady) {
+            audio.play().then(() => {
+              isPlaying = true;
+              toggleBtn.classList.add('playing');
+              toggleBtn.classList.remove('muted');
+              if (musicIcon) musicIcon.textContent = '🔊';
+              localStorage.setItem('musicPlaying', 'true');
+              console.log('Music started from parent message');
+            }).catch(e => {
+              console.log('Could not start music from message:', e);
+            });
+          }
+        }
+      });
+
+      // Auto-play on first interaction inside iframe
+      function firstInteraction() {
+        if (!isPlaying && isReady) {
+          audio.play().then(() => {
+            isPlaying = true;
+            toggleBtn.classList.add('playing');
+            toggleBtn.classList.remove('muted');
+            if (musicIcon) musicIcon.textContent = '🔊';
+            localStorage.setItem('musicPlaying', 'true');
+          }).catch(e => {
+            console.log('Autoplay blocked - click the music button');
+          });
+        }
+        document.removeEventListener('click', firstInteraction);
+        document.removeEventListener('touchstart', firstInteraction);
+        document.removeEventListener('keydown', firstInteraction);
+      }
+
+      document.addEventListener('click', firstInteraction);
+      document.addEventListener('touchstart', firstInteraction);
+      document.addEventListener('keydown', firstInteraction);
+
+      // Try to play when the iframe loads
+      setTimeout(function() {
+        if (!isPlaying && isReady) {
+          const savedState = localStorage.getItem('musicPlaying');
+          if (savedState === 'true') {
+            audio.play().then(() => {
+              isPlaying = true;
+              toggleBtn.classList.add('playing');
+              toggleBtn.classList.remove('muted');
+              if (musicIcon) musicIcon.textContent = '🔊';
+              console.log('Music auto-started on iframe load');
+            }).catch(() => {
+              console.log('Auto-play blocked - waiting for user interaction');
+            });
+          }
+        }
+      }, 500);
+
+      function restoreMusic() {
+        const savedState = localStorage.getItem('musicPlaying');
+        const savedTime = parseFloat(localStorage.getItem('musicTime')) || 0;
+        
+        if (savedState === 'true' && isReady) {
+          audio.currentTime = savedTime;
+          audio.play().then(() => {
+            isPlaying = true;
+            toggleBtn.classList.add('playing');
+            toggleBtn.classList.remove('muted');
+            if (musicIcon) musicIcon.textContent = '🔊';
+            console.log('Music restored at position:', savedTime);
+          }).catch(() => {
+            console.log('Could not restore music');
+          });
+        }
+      }
+
+      if (isReady) {
+        restoreMusic();
+      } else {
+        audio.addEventListener('canplaythrough', restoreMusic);
+      }
+
+      setInterval(() => {
+        if (isPlaying && isReady) {
+          localStorage.setItem('musicTime', audio.currentTime);
+        }
+      }, 1000);
+
+      window.addEventListener('beforeunload', function() {
+        localStorage.setItem('musicPlaying', isPlaying ? 'true' : 'false');
+        if (isReady) {
+          localStorage.setItem('musicTime', audio.currentTime);
+        }
+      });
+
+      document.addEventListener('visibilitychange', function() {
+        if (document.hidden && isPlaying) {
+          localStorage.setItem('musicTime', audio.currentTime);
+        }
+      });
+
+      console.log('Music player initialized');
+
+    })();
+  </script>
+</body>
+</html>

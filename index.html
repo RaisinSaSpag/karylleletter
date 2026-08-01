@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Anniversary My Love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="istyle.css">
+</head>
+<body class="landing-body">
+
+  <!-- ============================================================
+       MUSIC PLAYER - Starts on first click, continues across pages
+       ============================================================ -->
+  <div class="music-player" id="musicPlayer">
+    <button class="music-toggle" id="musicToggle" aria-label="Toggle music">
+      <span class="music-icon" id="musicIcon">🔊</span>
+    </button>
+<audio id="bgMusic" loop preload="auto" playsinline webkit-playsinline x-webkit-airplay="allow">
+  <source src="music.mp3" type="audio/mpeg">
+  <source src="music.ogg" type="audio/ogg">
+</audio>
+  </div>
+
+  <!-- ZOOMING SVG HEARTS BACKGROUND -->
+  <svg id="hearts" viewBox="-600 -400 1200 800" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <symbol id="heart" viewBox="-69 -16 138 138">
+        <path d="M0,12 C 50,-30 110,50 0,120 C-110,50 -50,-30 0,12z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="landing-container">
+    <div class="landing-card">
+      <div class="landing-envelope">💝</div>
+      <p class="landing-eyebrow">HAPPY FIRST ANNIVERSARY</p>
+      <h1 class="landing-title">To My Favorite Person</h1>
+      <p class="landing-subtitle">
+        Naa koy gamay na surprise saimo. I tap lang asa imong gusto i-open og una.
+      </p>
+
+      <div class="choice-grid">
+        <a href="flowers.html" class="choice-card">
+          <span class="choice-icon">💐</span>
+          <span class="choice-label">Flowers</span>
+        </a>
+        <a href="letter.html" class="choice-card">
+          <span class="choice-icon">💌</span>
+          <span class="choice-label">Love Letter</span>
+        </a>
+        <a href="timeline.html" class="choice-card">
+          <span class="choice-icon">📖</span>
+          <span class="choice-label">Our Story</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <script src="iscript.js"></script>
+</body>
+</html>

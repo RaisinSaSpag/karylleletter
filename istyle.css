@@ -1,0 +1,302 @@
+/* ============================================================
+   MAIN INDEX PAGE STYLES (istyle.css)
+   ============================================================ */
+:root {
+  --red-deep:       #C41E3A;
+  --rose:           #E63B63;
+  --magenta:        #C2277B;
+  --gold:           #F4A94A;
+  --gold-light:     #FFD98E;
+  --cream:          #FFF7EF;
+  --ink:            #3A0E1B;
+  --glass-bg:       rgba(255, 255, 255, 0.18);
+  --glass-border:   rgba(255, 255, 255, 0.35);
+  --shadow-deep:    rgba(60, 6, 20, 0.35);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  font-family: 'Outfit', sans-serif;
+}
+
+body.landing-body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--cream);
+  background: linear-gradient(120deg, var(--red-deep) 0%, var(--magenta) 38%, var(--rose) 62%, var(--gold) 100%);
+  background-size: 260% 260%;
+  animation: gradientDrift 22s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+@keyframes gradientDrift {
+  0%   { background-position: 0% 30%; }
+  50%  { background-position: 100% 70%; }
+  100% { background-position: 0% 30%; }
+}
+
+/* ============================================================
+   BACKGROUND SVG HEARTS
+   ============================================================ */
+#hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ============================================================
+   MAIN CARD & CONTAINER
+   ============================================================ */
+.landing-container {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 20px;
+}
+
+.landing-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border-radius: 32px;
+  padding: 44px 28px;
+  text-align: center;
+  max-width: 540px;
+  width: 100%;
+  box-shadow: 0 25px 60px var(--shadow-deep);
+}
+
+.landing-envelope {
+  font-size: 3rem;
+  margin-bottom: 12px;
+  line-height: 1;
+}
+
+.landing-eyebrow {
+  font-size: 0.82rem;
+  letter-spacing: 2px;
+  color: var(--gold-light);
+  margin-bottom: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.landing-title {
+  font-size: 2.3rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.landing-subtitle {
+  font-size: 1rem;
+  line-height: 1.6;
+  opacity: 0.92;
+  margin-bottom: 32px;
+}
+
+/* ============================================================
+   CHOICE BUTTONS (CHOICE-GRID & CHOICE-CARD)
+   ============================================================ */
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  width: 100%;
+}
+
+.choice-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  padding: 18px 10px;
+  text-decoration: none;
+  color: var(--cream);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.choice-card:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.choice-icon {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.choice-label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+/* ============================================================
+   MOBILE RESPONSIVENESS
+   ============================================================ */
+@media (max-width: 520px) {
+  .landing-card {
+    padding: 32px 20px;
+  }
+
+  .landing-title {
+    font-size: 1.9rem;
+  }
+
+  .choice-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .choice-card {
+    flex-direction: row;
+    justify-content: center;
+    padding: 14px 20px;
+    gap: 12px;
+  }
+}
+
+/* ============================================================
+   MUSIC PLAYER
+   ============================================================ */
+.music-player {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 9999;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 30px rgba(60, 6, 20, 0.35);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.music-player:hover {
+  transform: scale(1.1);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.music-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.5rem;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #FFF7EF;
+  transition: transform 0.3s ease;
+}
+
+.music-toggle:hover {
+  transform: scale(1.05);
+}
+
+.music-icon {
+  transition: transform 0.3s ease;
+}
+
+.music-toggle.muted .music-icon {
+  transform: scale(0.8);
+  opacity: 0.5;
+}
+
+.music-toggle.playing .music-icon {
+  animation: musicPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+/* Pulsing effect for music button when waiting for click */
+.music-toggle.pulse .music-icon {
+  animation: pulseIcon 1s ease-in-out infinite;
+}
+
+@keyframes pulseIcon {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.7; }
+}
+
+@media (max-width: 480px) {
+  .music-player {
+    bottom: 20px;
+    right: 20px;
+    width: 48px;
+    height: 48px;
+  }
+  .music-toggle {
+    font-size: 1.2rem;
+  }
+}
+
+/* ============================================================
+   MUSIC PLAYER - Mobile Pulse Animation
+   ============================================================ */
+/* Pulse animation when waiting for user interaction */
+.music-toggle.pulse .music-icon {
+  animation: pulseWaiting 1.2s ease-in-out infinite;
+}
+
+@keyframes pulseWaiting {
+  0%, 100% { 
+    transform: scale(1); 
+    opacity: 1; 
+  }
+  50% { 
+    transform: scale(1.4); 
+    opacity: 0.6; 
+  }
+}
+
+/* Playing animation */
+.music-toggle.playing .music-icon {
+  animation: musicPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}

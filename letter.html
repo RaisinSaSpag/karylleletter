@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Letter For You 💌</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="lstyle.css">
+</head>
+<body class="landing-body">
+
+  <!-- ============================================================
+       MUSIC PLAYER - Starts on first click, continues across pages
+       ============================================================ -->
+  <div class="music-player" id="musicPlayer">
+    <button class="music-toggle" id="musicToggle" aria-label="Toggle music">
+      <span class="music-icon" id="musicIcon">🔊</span>
+    </button>
+ <audio id="bgMusic" loop preload="auto" playsinline webkit-playsinline x-webkit-airplay="allow">
+  <source src="music.mp3" type="audio/mpeg">
+  <source src="music.ogg" type="audio/ogg">
+</audio>
+  </div>
+
+  <!-- ZOOMING SVG HEARTS BACKGROUND -->
+  <svg id="hearts" viewBox="-600 -400 1200 800" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <symbol id="heart" viewBox="-69 -16 138 138">
+        <path d="M0,12 C 50,-30 110,50 0,120 C-110,50 -50,-30 0,12z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- BACK BUTTON - FIXED WITH HIGHER Z-INDEX -->
+  <a href="index.html" class="back-btn" id="backButton">
+    <span class="back-arrow">←</span> Back
+  </a>
+
+  <!-- ============================================================
+       PASSWORD PROTECTION OVERLAY
+       ============================================================ -->
+  <div class="password-overlay" id="passwordOverlay">
+    <div class="password-card">
+      <div class="password-icon">💌</div>
+      <h2 class="password-title">A Special Letter For You</h2>
+      <p class="password-subtitle">Enter the secret password to open your letter</p>
+      
+      <div class="password-input-group">
+        <input type="password" id="passwordInput" class="password-input" placeholder="Enter password..." autocomplete="off">
+        <button id="unlockBtn" class="password-btn">Unlock 💖</button>
+      </div>
+      
+      <p class="password-error" id="passwordError">💕 Wrong password. Try again, my love!</p>
+      <p class="password-hint">Hint: It's our special date 💑</p>
+    </div>
+  </div>
+
+  <!-- ENVELOPE MODAL -->
+  <div class="letter-modal-overlay" id="envelopeModal">
+    <div class="envelope-wrapper" id="envelopeWrapper">
+      <div class="envelope" id="envelope">
+        <div class="envelope-back"></div>
+        <div class="envelope-paper">
+          <p class="paper-preview-text">Tap the wax seal to open...</p>
+        </div>
+        <div class="envelope-front"></div>
+        <div class="envelope-top"></div>
+        <div class="wax-seal" id="waxSeal">
+          <span>❤️</span>
+        </div>
+      </div>
+      <p class="envelope-hint">Tap the wax seal to open your letter 💌</p>
+    </div>
+  </div>
+
+  <!-- LETTER CONTENT -->
+  <main class="landing-container" id="letterMainContent">
+    <div class="landing-card letter-card-custom">
+      <p class="landing-eyebrow">💕 A MESSAGE FROM THE HEART</p>
+      
+      <div class="letter-paper">
+        <button class="close-letter-btn" id="closeLetterBtn">✕</button>
+        
+        <h1 class="letter-heading">My Love Karylle,</h1>
+        
+        <!-- ============================================================
+             PHOTO FRAME - ADD YOUR PICTURE HERE
+             ============================================================ -->
+        <div class="photo-frame-container">
+          <div class="photo-frame-border">
+            <img src="ourPic.jpg" alt="Our beautiful memory" class="letter-photo" id="letterPhoto">
+            <div class="photo-frame-caption">Our Beautiful Memory 💕</div>
+          </div>
+        </div>
+        
+        <p class="letter-text">
+          <span class="letter-intro">To My Past's Healing, My Present's Joy, and My Future's Promise,</span>
+        </p>
+        
+        <p class="letter-text">
+          My heart is so full and at peace while writing this letter to you. I just want to wish you a happy first anniversary. This is a whole year of us loving and choosing each other.
+        </p>
+        
+        <p class="letter-text">
+          I still smile when I think about how this all started. It's funny that back then, I only knew you as "Aila." I can't believe a whole year has passed since that one simple message: <span class="highlight-quote">"Hello, free ka call ta?"</span> Just a few days of hearing your voice on the phone, and I already knew I had to meet you.
+        </p>
+        
+        <p class="letter-text">
+          Looking at how far we've come, I am so proud of us. I will admit, at first, I was scared. I used to wonder if we would work out, especially with both of us being so busy with school. But over these past months, you took away all my fears. You stayed by my side and proved that we really have what it takes to make this last.
+        </p>
+        
+        <p class="letter-text">
+          I love that you are my partner in crime. It makes me so happy to see you enjoying the things I love doing. I treasure every random road trip, every new place we visit, and every meal we share. Because of you, the heavy days don't feel so heavy anymore. Everything feels easier just knowing you are with me.
+        </p>
+        
+        <p class="letter-text">
+          But my love, the best part of this year isn't the places we went to—it's what you did to my heart.
+        </p>
+        
+        <p class="letter-text">
+          I want to be completely honest with you: I wasn't the man I am today before I met you. I used to be harsh with my words, and I didn't appreciate the things around me. But then you came into my life. Your kindness and your gentle love changed me. You made me softer. Because of you, I care more about how you feel, and I finally learned how to appreciate the good things in life. <span class="highlight-phrase">Thank you for loving me until I learned how to be a better person.</span>
+        </p>
+        
+        <p class="letter-text">
+          Now, the only heavy thing about me is the extra weight I gained from being so happy with you—because my heart has completely opened up for you.
+        </p>
+        
+        <p class="letter-text">
+          I am so happy I met you. My only regret is that I didn't find you sooner, so I could have loved you longer. I hope you feel the exact same way. I am so contented just knowing you are always by my side.
+        </p>
+        
+        <p class="letter-text">
+          I pray that our laughter and happy moments never end, and that we stay together as the Lord continues to bless us. I honestly cannot imagine growing old without you. I want my every tomorrow to be with you.
+        </p>
+        
+        <p class="letter-text" style="font-size: 1.2rem; font-weight: 600; color: #C41E3A; text-align: center; font-family: 'Dancing Script', cursive; margin-top: 20px;">
+          I really love you, my love. I love you so much. 💖
+        </p>
+        
+        <div class="letter-signature">
+          <p>Yours Truly,</p>
+          <p class="signature-name">Zenom ❤️</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="lscript.js"></script>
+</body>
+</html>

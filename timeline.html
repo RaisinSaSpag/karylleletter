@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Love Story ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="tstyle.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       MUSIC PLAYER - Starts on first click, continues across pages
+       ============================================================ -->
+  <div class="music-player" id="musicPlayer">
+    <button class="music-toggle" id="musicToggle" aria-label="Toggle music">
+      <span class="music-icon" id="musicIcon">🔊</span>
+    </button>
+<audio id="bgMusic" loop preload="auto" playsinline webkit-playsinline x-webkit-airplay="allow">
+  <source src="music.mp3" type="audio/mpeg">
+  <source src="music.ogg" type="audio/ogg">
+</audio>
+  </div>
+
+  <!-- ZOOMING SVG HEARTS BACKGROUND -->
+  <svg id="hearts" viewBox="-600 -400 1200 800" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <symbol id="heart" viewBox="-69 -16 138 138">
+        <path d="M0,12 C 50,-30 110,50 0,120 C-110,50 -50,-30 0,12z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- BACK TO LANDING PAGE BUTTON -->
+  <a href="index.html" class="back-btn" aria-label="Go back to cover page">
+    <span class="back-arrow">←</span> Cover Page
+  </a>
+
+  <header class="hero">
+    <p class="eyebrow">💕 Our Beautiful Memories</p>
+    <h1>A Year of Us</h1>
+    <p>Every picture tells a story of our love. Scroll through our memories.</p>
+    <div class="scroll-cue" aria-hidden="true">
+      <span></span>SCROLL
+    </div>
+  </header>
+
+  <main class="album" id="album">
+
+    <!-- PHOTO 1 -->
+    <div class="photo-item">
+      <div class="photo-frame">
+        <img src="1.jpg" alt="Our memory 1" onerror="this.style.display='none'">
+        <div class="photo-placeholder"><span class="cam-icon">📷</span><span>Photo 01</span></div>
+        <div class="photo-overlay">
+          <span class="photo-heart">❤️</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHOTO 2 -->
+    <div class="photo-item">
+      <div class="photo-frame">
+        <img src="2.jpg" alt="Our memory 2" onerror="this.style.display='none'">
+        <div class="photo-placeholder"><span class="cam-icon">📷</span><span>Photo 02</span></div>
+        <div class="photo-overlay">
+          <span class="photo-heart">❤️</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHOTO 3 -->
+    <div class="photo-item">
+      <div class="photo-frame">
+        <img src="3.jpg" alt="Our memory 3" onerror="this.style.display='none'">
+        <div class="photo-placeholder"><span class="cam-icon">📷</span><span>Photo 03</span></div>
+        <div class="photo-overlay">
+          <span class="photo-heart">❤️</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHOTO 4 -->
+    <div class="photo-item">
+      <div class="photo-frame">
+        <img src="4.jpg" alt="Our memory 4" onerror="this.style.display='none'">
+        <div class="photo-placeholder"><span class="cam-icon">📷</span><span>Photo 04</span></div>
+        <div class="photo-overlay">
+          <span class="photo-heart">❤️</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHOTO 5 -->
+    <div class="photo-item">
+      <div class="photo-frame">
+        <img src="5.jpg" alt="Our memory 5" onerror="this.style.display='none'">
+        <div class="photo-placeholder"><span class="cam-icon">📷</span><span>Photo 05</span></div>
+        <div class="photo-overlay">
+          <span class="photo-heart">❤️</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHOTO 6 -->
+    <div class="photo-item">
+      <div class="photo-frame">
+        <img src="6.jpg" alt="Our memory 6" onerror="this.style.display='none'">
+        <div class="photo-placeholder"><span class="cam-icon">📷</span><span>Photo 06</span></div>
+        <div class="photo-overlay">
+          <span class="photo-heart">❤️</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHOTO 7 -->
+    <div class="photo-item">
+      <div class="photo-frame">
+        <img src="7.jpg" alt="Our memory 7" onerror="this.style.display='none'">
+        <div class="photo-placeholder"><span class="cam-icon">📷</span><span>Photo 07</span></div>
+        <div class="photo-overlay">
+          <span class="photo-heart">❤️</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHOTO 8 -->
+    <div class="photo-item">
+      <div class="photo-frame">
+        <img src="8.jpg" alt="Our memory 8" onerror="this.style.display='none'">
+        <div class="photo-placeholder"><span class="cam-icon">📷</span><span>Photo 08</span></div>
+        <div class="photo-overlay">
+          <span class="photo-heart">❤️</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHOTO 9 -->
+    <div class="photo-item">
+      <div class="photo-frame">
+        <img src="9.jpg" alt="Our memory 9" onerror="this.style.display='none'">
+        <div class="photo-placeholder"><span class="cam-icon">📷</span><span>Photo 09</span></div>
+        <div class="photo-overlay">
+          <span class="photo-heart">❤️</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHOTO 10 -->
+    <div class="photo-item">
+      <div class="photo-frame">
+        <img src="10.jpg" alt="Our memory 10" onerror="this.style.display='none'">
+        <div class="photo-placeholder"><span class="cam-icon">📷</span><span>Photo 10</span></div>
+        <div class="photo-overlay">
+          <span class="photo-heart">❤️</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHOTO 11 -->
+    <div class="photo-item">
+      <div class="photo-frame">
+        <img src="11.jpg" alt="Our memory 11" onerror="this.style.display='none'">
+        <div class="photo-placeholder"><span class="cam-icon">📷</span><span>Photo 11</span></div>
+        <div class="photo-overlay">
+          <span class="photo-heart">❤️</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHOTO 12 -->
+    <div class="photo-item">
+      <div class="photo-frame">
+        <img src="12.jpg" alt="Our memory 12" onerror="this.style.display='none'">
+        <div class="photo-placeholder"><span class="cam-icon">📷</span><span>Photo 12</span></div>
+        <div class="photo-overlay">
+          <span class="photo-heart">❤️</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHOTO 13 -->
+    <div class="photo-item">
+      <div class="photo-frame">
+        <img src="13.jpg" alt="Our memory 13" onerror="this.style.display='none'">
+        <div class="photo-placeholder"><span class="cam-icon">📷</span><span>Photo 13</span></div>
+        <div class="photo-overlay">
+          <span class="photo-heart">❤️</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHOTO 14 -->
+    <div class="photo-item">
+      <div class="photo-frame">
+        <img src="14.jpg" alt="Our memory 14" onerror="this.style.display='none'">
+        <div class="photo-placeholder"><span class="cam-icon">📷</span><span>Photo 14</span></div>
+        <div class="photo-overlay">
+          <span class="photo-heart">❤️</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHOTO 15 -->
+    <div class="photo-item">
+      <div class="photo-frame">
+        <img src="15.jpg" alt="Our memory 15" onerror="this.style.display='none'">
+        <div class="photo-placeholder"><span class="cam-icon">📷</span><span>Photo 15</span></div>
+        <div class="photo-overlay">
+          <span class="photo-heart">❤️</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- GIFT SECTION -->
+  <section class="gift-section">
+    <p class="gift-title">One More Thing</p>
+    <p class="gift-subtitle">I saved something for last.</p>
+
+    <div class="gift-box" id="giftBox" role="button" tabindex="0" aria-label="Open the gift">
+      <div class="box-group">
+        <div class="box-lid"></div>
+        <div class="bow"></div>
+        <div class="ribbon-v"></div>
+        <div class="box-body"></div>
+      </div>
+    </div>
+    <p class="gift-hint" id="giftHint">🎁 tap the gift to open it</p>
+
+    <div class="final-message" id="finalMessage">
+      <p id="typedText"></p>
+    </div>
+  </section>
+
+  <footer>Made with love, one memory at a time ❤️</footer>
+
+  <script src="tscript.js"></script>
+</body>
+</html>

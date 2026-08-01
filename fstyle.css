@@ -1,0 +1,656 @@
+/* ============================================================
+   GLOBAL VARIABLES & BASE RESET
+   ============================================================ */
+:root {
+  --red-deep:       #C41E3A;
+  --rose:           #E63B63;
+  --magenta:        #C2277B;
+  --gold:           #F4A94A;
+  --gold-light:     #FFD98E;
+  --plum:           #3A0D22;
+  --cream:          #FFF7EF;
+  --ink:            #3A0E1B;
+  --rose-red:       #FF2C2C;
+  --rose-dark:      #740000;
+  --glass-bg:       rgba(255, 255, 255, 0.14);
+  --glass-bg-soft:  rgba(255, 255, 255, 0.09);
+  --glass-border:   rgba(255, 255, 255, 0.35);
+  --shadow-deep:    rgba(60, 6, 20, 0.35);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--cream);
+  background: linear-gradient(120deg, var(--red-deep) 0%, var(--magenta) 38%, var(--rose) 62%, var(--gold) 100%);
+  background-size: 260% 260%;
+  animation: gradientDrift 22s ease-in-out infinite;
+  position: relative;
+}
+
+@keyframes gradientDrift {
+  0%   { background-position: 0% 30%; }
+  50%  { background-position: 100% 70%; }
+  100% { background-position: 0% 30%; }
+}
+
+.landing-body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* ============================================================
+   BACKGROUND SVG HEARTS ANIMATION
+   ============================================================ */
+#hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ============================================================
+   BACK NAVIGATION BUTTON
+   ============================================================ */
+.back-btn {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  z-index: 100;
+  color: var(--cream);
+  text-decoration: none;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  padding: 10px 18px;
+  border-radius: 30px;
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  box-shadow: 0 8px 20px var(--shadow-deep);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.back-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ============================================================
+   CONTAINER CARDS
+   ============================================================ */
+.landing-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 20px;
+}
+
+.landing-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border-radius: 32px;
+  padding: 40px 24px;
+  text-align: center;
+  max-width: 460px;
+  width: 100%;
+  box-shadow: 0 25px 60px var(--shadow-deep);
+}
+
+.landing-eyebrow {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  color: var(--gold-light);
+  margin-bottom: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.landing-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: var(--cream);
+  text-shadow: 0 4px 20px var(--shadow-deep);
+}
+
+.landing-subtitle {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  opacity: 0.9;
+  color: var(--cream);
+}
+
+/* ============================================================
+   FLOWER PAGE & MODAL OVERLAY
+   ============================================================ */
+.flower-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(58, 13, 34, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  transition: opacity 0.4s ease;
+}
+
+.flower-modal-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border-radius: 32px;
+  padding: 40px 24px;
+  text-align: center;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 25px 60px var(--shadow-deep);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+}
+
+.modal-icon {
+  font-size: 3.5rem;
+  margin-bottom: 12px;
+  line-height: 1;
+}
+
+.modal-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--cream);
+  margin: 0 0 24px 0;
+  min-height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.25;
+  transition: all 0.3s ease;
+}
+
+.modal-btn-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  position: relative;
+  min-height: 60px;
+}
+
+.modal-btn {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  border-radius: 50px;
+  padding: 14px 28px;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.yes-btn {
+  background: linear-gradient(135deg, var(--gold-light), #FF8FAB);
+  color: var(--ink);
+  box-shadow: 0 8px 20px rgba(255, 143, 171, 0.4);
+  transform-origin: center center;
+  z-index: 2;
+  white-space: nowrap;
+}
+
+.yes-btn:hover {
+  transform: scale(1.05);
+}
+
+.no-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--cream);
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.35), 0 8px 20px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  white-space: nowrap;
+  transition: top 0.25s ease-out, left 0.25s ease-out, transform 0.2s ease-out;
+  cursor: default;
+  z-index: 100005;
+}
+
+/* ============================================================
+   ANIMATED ROSE CONTAINER & STYLING
+   ============================================================ */
+.flower-card-custom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rose-container {
+  position: relative;
+  width: 260px;
+  height: 380px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 20px auto;
+}
+
+.glass-jar {
+  position: absolute;
+  width: 180px;
+  height: 340px;
+  border: 3px solid rgba(255, 255, 255, 0.35);
+  border-radius: 90px 90px 20px 20px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.15), inset 0 0 15px rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  bottom: 10px;
+}
+
+.stem {
+  position: absolute;
+  width: 6px;
+  height: 200px;
+  background: linear-gradient(to top, #134611, #21701e);
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 4px;
+  box-shadow: 0 0 10px rgba(33, 112, 30, 0.4);
+}
+
+.leaf {
+  position: absolute;
+  width: 32px;
+  height: 20px;
+  background: linear-gradient(to right, #1d641a, #2b8627);
+  border-radius: 0 20px 0 20px;
+  opacity: 0;
+  animation: growLeaf 3s ease-out forwards;
+}
+
+.leaf:nth-child(1) {
+  top: 60px;
+  left: -28px;
+  transform: rotate(-25deg);
+  animation-delay: 1.5s;
+}
+
+.leaf:nth-child(2) {
+  top: 110px;
+  right: -28px;
+  transform: rotate(145deg) scaleY(-1);
+  animation-delay: 2s;
+}
+
+.petals {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  bottom: 215px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.petal {
+  position: absolute;
+  width: 40px;
+  height: 65px;
+  background: linear-gradient(to top, var(--rose-dark), var(--rose-red));
+  border-radius: 50% 50% 10% 10%;
+  transform-origin: bottom center;
+  opacity: 0;
+  box-shadow: 0 0 15px rgba(255, 44, 44, 0.5);
+}
+
+.petal:nth-child(1) {
+  width: 26px;
+  height: 50px;
+  left: 27px;
+  bottom: 8px;
+  background: var(--rose-dark);
+  z-index: 5;
+  animation: bloomCenter 3s ease-in-out forwards;
+}
+
+.petal:nth-child(2) {
+  left: 15px;
+  transform: rotate(-20deg);
+  animation: bloomLeft 3s ease-in-out forwards 0.5s;
+}
+
+.petal:nth-child(3) {
+  left: 25px;
+  transform: rotate(20deg);
+  animation: bloomRight 3s ease-in-out forwards 0.7s;
+}
+
+.petal:nth-child(4) {
+  width: 48px;
+  left: 10px;
+  transform: rotate(-40deg);
+  animation: bloomOuterLeft 3s ease-in-out forwards 1s;
+}
+
+.petal:nth-child(5) {
+  width: 48px;
+  left: 20px;
+  transform: rotate(40deg);
+  animation: bloomOuterRight 3s ease-in-out forwards 1.2s;
+}
+
+.dead-petals {
+  position: absolute;
+  width: 80px;
+  height: 250px;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.dead-petal {
+  position: absolute;
+  width: 28px;
+  height: 20px;
+  background: #9b0000;
+  border-radius: 50%;
+  top: 30px;
+  left: 25px;
+  opacity: 0;
+  transform-origin: center;
+  animation: fallAndFade 4s ease-in-out infinite 4.5s;
+}
+
+/* ============================================================
+   CLICK-SPAWNED FLOATING HEARTS
+   ============================================================ */
+.click-heart {
+  position: fixed;
+  pointer-events: none;
+  font-size: 1.5rem;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  animation: popAndFloat 0.75s ease-out forwards;
+}
+
+@keyframes popAndFloat {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  50% {
+    transform: translate(-50%, -100%) scale(1.3);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -150%) scale(1);
+  }
+}
+
+/* Keyframe Animations */
+@keyframes bloomCenter {
+  0% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes bloomLeft {
+  0% { transform: scale(0) rotate(0deg); opacity: 0; }
+  100% { transform: scale(1) rotate(-25deg); opacity: 0.9; }
+}
+
+@keyframes bloomRight {
+  0% { transform: scale(0) rotate(0deg); opacity: 0; }
+  100% { transform: scale(1) rotate(25deg); opacity: 0.9; }
+}
+
+@keyframes bloomOuterLeft {
+  0% { transform: scale(0) rotate(0deg); opacity: 0; }
+  100% { transform: scale(1) rotate(-45deg); opacity: 0.8; }
+}
+
+@keyframes bloomOuterRight {
+  0% { transform: scale(0) rotate(0deg); opacity: 0; }
+  100% { transform: scale(1) rotate(45deg); opacity: 0.8; }
+}
+
+@keyframes growLeaf {
+  0% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fallAndFade {
+  0% { top: 30px; transform: rotate(0deg); opacity: 1; }
+  50% { transform: rotate(180deg) translateX(-15px); opacity: 0.9; }
+  100% { top: 210px; transform: rotate(360deg) translateX(8px); opacity: 0; }
+}
+
+/* Helper Utilities */
+.hidden {
+  display: none !important;
+}
+
+.fade-in {
+  animation: modalFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modalFadeIn {
+  0% { opacity: 0; transform: scale(0.95) translateY(15px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .flower-modal-card {
+    padding: 32px 20px;
+  }
+  
+  .modal-title {
+    font-size: 1.2rem;
+    min-height: 45px;
+  }
+  
+  .modal-icon {
+    font-size: 2.8rem;
+  }
+  
+  .modal-btn {
+    padding: 12px 20px;
+    font-size: 0.9rem;
+  }
+  
+  .rose-container {
+    width: 200px;
+    height: 300px;
+  }
+  
+  .glass-jar {
+    width: 140px;
+    height: 270px;
+  }
+  
+  .stem {
+    height: 160px;
+  }
+  
+  .petals {
+    bottom: 170px;
+    width: 60px;
+    height: 60px;
+  }
+  
+  .petal {
+    width: 30px;
+    height: 50px;
+  }
+  
+  .petal:nth-child(1) {
+    width: 20px;
+    height: 38px;
+    left: 20px;
+    bottom: 6px;
+  }
+  
+  .petal:nth-child(4),
+  .petal:nth-child(5) {
+    width: 36px;
+  }
+  
+  .landing-title {
+    font-size: 1.5rem;
+  }
+}
+
+/* ============================================================
+   MUSIC PLAYER
+   ============================================================ */
+.music-player {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 9999;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 30px rgba(60, 6, 20, 0.35);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.music-player:hover {
+  transform: scale(1.1);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.music-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.5rem;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #FFF7EF;
+  transition: transform 0.3s ease;
+}
+
+.music-toggle:hover {
+  transform: scale(1.05);
+}
+
+.music-icon {
+  transition: transform 0.3s ease;
+}
+
+.music-toggle.muted .music-icon {
+  transform: scale(0.8);
+  opacity: 0.5;
+}
+
+.music-toggle.playing .music-icon {
+  animation: musicPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.music-toggle.pulse .music-icon {
+  animation: pulseIcon 1s ease-in-out infinite;
+}
+
+@keyframes pulseIcon {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.7; }
+}
+
+@media (max-width: 480px) {
+  .music-player {
+    bottom: 20px;
+    right: 20px;
+    width: 48px;
+    height: 48px;
+  }
+  .music-toggle {
+    font-size: 1.2rem;
+  }
+}
+
+/* ============================================================
+   MUSIC PLAYER - Mobile Pulse Animation
+   ============================================================ */
+/* Pulse animation when waiting for user interaction */
+.music-toggle.pulse .music-icon {
+  animation: pulseWaiting 1.2s ease-in-out infinite;
+}
+
+@keyframes pulseWaiting {
+  0%, 100% { 
+    transform: scale(1); 
+    opacity: 1; 
+  }
+  50% { 
+    transform: scale(1.4); 
+    opacity: 0.6; 
+  }
+}
+
+/* Playing animation */
+.music-toggle.playing .music-icon {
+  animation: musicPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}

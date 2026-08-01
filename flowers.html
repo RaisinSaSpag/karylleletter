@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flowers for You 💐</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fstyle.css">
+</head>
+<body class="landing-body">
+
+    <!-- ============================================================
+       MUSIC PLAYER - Starts on first click, continues across pages
+       ============================================================ -->
+  <div class="music-player" id="musicPlayer">
+    <button class="music-toggle" id="musicToggle" aria-label="Toggle music">
+      <span class="music-icon" id="musicIcon">🔊</span>
+    </button>
+    <audio id="bgMusic" loop preload="auto" playsinline webkit-playsinline x-webkit-airplay="allow">
+  <source src="music.mp3" type="audio/mpeg">
+  <source src="music.ogg" type="audio/ogg">
+</audio>
+  </div>
+
+  <!-- BACKGROUND SVG HEARTS -->
+  <svg id="hearts" viewBox="-600 -400 1200 800" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <symbol id="heart" viewBox="-69 -16 138 138">
+        <path d="M0,12 C 50,-30 110,50 0,120 C-110,50 -50,-30 0,12z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- BACK TO COVER BUTTON -->
+  <a href="index.html" class="back-btn" aria-label="Go back to cover page">
+    <span class="back-arrow">←</span> Back
+  </a>
+
+  <!-- FULL-SCREEN COVER MODAL -->
+  <div class="flower-modal-overlay" id="flowerModal">
+    <div class="flower-modal-card">
+      <div class="modal-icon" id="modalIcon">💐</div>
+      <h2 class="modal-title" id="modalTitle">Gusto nimo makita ang bulak?</h2>
+      <!-- COUNTER IS COMPLETELY REMOVED - SHE WON'T SEE IT -->
+      
+      <div class="modal-btn-group">
+        <button id="yesBtn" class="modal-btn yes-btn">YES! 💕</button>
+        <button id="noBtn" class="modal-btn no-btn">No 🥺</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN FLOWERS PAGE CONTENT -->
+  <main class="landing-container flower-content hidden" id="flowerMainContent">
+    <div class="landing-card flower-card-custom">
+      <p class="landing-eyebrow">A VIRTUAL FLOWER FOR YOU MY LOVE</p>
+      
+      <!-- ANIMATED CSS ROSE CONTAINER -->
+      <div class="rose-container">
+        <div class="glass-jar"></div>
+        <div class="rose">
+          <div class="petals">
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+          </div>
+          <div class="dead-petals">
+            <div class="dead-petal"></div>
+          </div>
+          <div class="stem">
+            <div class="leaf"></div>
+            <div class="leaf"></div>
+          </div>
+        </div>
+      </div>
+
+      <h1 class="landing-title">Rose for you!</h1>
+      <p class="landing-subtitle">
+        Just a small reminder of how beautiful you make my life every single day.
+      </p>
+    </div>
+  </main>
+
+  <script src="fscript.js"></script>
+</body>
+</html>
